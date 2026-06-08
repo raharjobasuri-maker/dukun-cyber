@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <div class="container">
+        <h1>DUKUN CYBER - COMMAND CENTER</h1>
+        <textarea id="teks" placeholder="Masukkan isu/data untuk dianalisa..."></textarea><br>
+        <select id="mode">
+            <option value="deep">Deep Analysis</option>
+            <option value="sentiment">Public Sentiment</option>
+        </select>
+        <button onclick="kirim()">INITIATE SCAN</button>
+        <a href="/download"><button style="background:#0066ff;">DOWNLOAD REPORT (.docx)</button></a>
+        
+        <div id="hasil"></div>
+        <img id="grafik" src="" style="width:100%; display:none; margin-top:20px; border: 1px solid #00ff41;">
+    </div>
+    <script>
+        async function kirim() {
+            let t = document.getElementById('teks').value;
+            let m = document.getElementById('mode').value;
+            document.getElementById('hasil').innerText = "Processing Data...";
+            let res = await fetch('/analisa', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({teks: t, mode: m})
+            });
+            let d = await res.json();
+            document.getElementById('hasil').innerText = d.hasil;
+            let img = document.getElementById('grafik');
+            img.src = d.grafik + "?" + new Date().getTime();
+            img.style.display = "block";
+        }
+    </script>
+</body>
+</html>

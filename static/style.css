@@ -1,0 +1,5 @@
+body { background-color: #050505; color: #00ff41; font-family: 'Courier New', monospace; padding: 20px; }
+.container { border: 1px solid #00ff41; padding: 20px; background: #111; box-shadow: 0 0 10px #00ff41; }
+textarea { background-color: #000; color: #00ff41; border: 1px solid #00ff41; width: 100%; height: 100px; padding: 10px; }
+select, button { background: #00ff41; color: #000; border: none; padding: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+#hasil { margin-top: 20px; border-top: 1px solid #00ff41; padding-top: 20px; white-space: pre-line; line-height: 1.6; }
